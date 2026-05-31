@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VeriTag - Privacy Policy</title>
+    <title>Veritag - Shopify App Studio</title>
     <style>
         * {
             margin: 0;
@@ -16,215 +16,232 @@
             line-height: 1.6;
             color: #333;
             background-color: #ffffff;
-            padding: 20px;
         }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .header {
+        .hero {
+            background: linear-gradient(135deg, #1e2f4e 0%, #2d7c8c 100%);
+            color: #ffffff;
+            padding: 80px 20px 60px;
             text-align: center;
-            margin-bottom: 40px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #e5e7eb;
         }
 
         .logo {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #111827;
-            margin-bottom: 8px;
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .logo span {
+            color: #e8d9b0;
         }
 
         .tagline {
-            color: #6b7280;
-            font-size: 1rem;
-        }
-
-        h1 {
-            font-size: 1.75rem;
-            font-weight: 600;
-            color: #111827;
-            margin-bottom: 8px;
-        }
-
-        h2 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #111827;
-            margin: 32px 0 16px 0;
-        }
-
-        h3 {
             font-size: 1.1rem;
-            font-weight: 500;
-            color: #374151;
-            margin: 24px 0 12px 0;
+            color: #b8d4d9;
+            max-width: 480px;
+            margin: 0 auto 0;
         }
 
-        p {
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .about {
+            padding: 56px 20px 48px;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #111827;
             margin-bottom: 16px;
-            color: #374151;
         }
 
-        ul, ol {
-            margin: 16px 0 16px 24px;
-            color: #374151;
+        .about p {
+            color: #4b5563;
+            font-size: 1rem;
+            max-width: 620px;
+            margin: 0 auto;
         }
 
-        li {
-            margin-bottom: 8px;
+        .apps-section {
+            padding: 0 20px 64px;
         }
 
-        .last-updated {
-            color: #6b7280;
-            font-size: 0.9rem;
+        .apps-section h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #111827;
+            text-align: center;
             margin-bottom: 32px;
         }
 
-        .contact-section {
-            background-color: #f9fafb;
+        .apps-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .app-card {
             border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 24px;
-            margin-top: 32px;
+            border-radius: 12px;
+            padding: 32px 28px;
+            background: #f9fafb;
+            transition: box-shadow 0.2s;
         }
 
-        .compliance-note {
-            background-color: #ecfdf5;
-            border: 1px solid #d1fae5;
-            border-radius: 6px;
-            padding: 16px;
-            margin: 20px 0;
+        .app-card:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
         }
 
-        .compliance-note p {
-            color: #065f46;
-            margin-bottom: 0;
+        .app-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 16px;
         }
 
-        strong {
+        .app-icon.blue {
+            background: #d4eef2;
+        }
+
+        .app-icon.purple {
+            background: #f5edd8;
+        }
+
+        .app-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
             color: #111827;
+            margin-bottom: 10px;
         }
 
-        @media (max-width: 768px) {
-            body {
-                padding: 16px;
-            }
-            
+        .app-card p {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 20px;
+            line-height: 1.55;
+        }
+
+        .app-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .link-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: #2d7c8c;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .link-item:hover {
+            color: #1e5f6e;
+            text-decoration: underline;
+        }
+
+        .link-item svg {
+            flex-shrink: 0;
+        }
+
+        .footer {
+            border-top: 1px solid #e5e7eb;
+            padding: 28px 20px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .footer a {
+            color: #6b7280;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: #374151;
+        }
+
+        @media (max-width: 640px) {
             .logo {
-                font-size: 1.5rem;
+                font-size: 2rem;
             }
-            
-            h1 {
-                font-size: 1.5rem;
+
+            .apps-grid {
+                grid-template-columns: 1fr;
             }
-            
-            h2 {
-                font-size: 1.125rem;
+
+            .hero {
+                padding: 56px 20px 44px;
+            }
+
+            .about {
+                padding: 40px 20px 32px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="logo">VeriTag</div>
-            <div class="tagline">Product Authenticity Verification Service</div>
+    <div class="hero">
+        <div class="logo">Veri<span>tag</span></div>
+        <p class="tagline">Building useful tools for Shopify merchants</p>
+    </div>
+
+    <div class="about">
+        <div class="container">
+            <h2>About Veritag</h2>
+            <p>Veritag is an independent app studio focused on solving real problems for Shopify merchants. We build lightweight, reliable apps that integrate seamlessly into your store workflow — no bloat, no friction.</p>
         </div>
+    </div>
 
-        <h1>Privacy Policy</h1>
-        <p class="last-updated">Last updated: September 20, 2025</p>
+    <div class="apps-section">
+        <div class="container">
+            <h2>Our Apps</h2>
+            <div class="apps-grid">
 
-        <p>VeriTag Ltd ("us", "we", or "our") operates the VeriTag service (the "Service"). This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service.</p>
+                <div class="app-card">
+                    <div class="app-icon blue">🔍</div>
+                    <h3>Veritag Authenticity Lookup</h3>
+                    <p>Let your customers verify product authenticity with a simple serial number or QR code lookup. Build trust and fight counterfeits directly from your storefront.</p>
+                    <div class="app-links">
+                        <a class="link-item" href="/authenticity-lookup/privacy-policy/">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            Privacy Policy
+                        </a>
+                    </div>
+                </div>
 
-        <p>We use your data to provide and improve the Service. By using the Service, you agree to the collection and use of information in accordance with this policy.</p>
+                <div class="app-card">
+                    <div class="app-icon purple">🛡️</div>
+                    <h3>Veritag Chargeback Sharedblock</h3>
+                    <p>Protect your store from fraudulent chargebacks by tapping into a shared merchant blocklist. Identify high-risk buyers before they complete a purchase.</p>
+                    <div class="app-links">
+                        <a class="link-item" href="/chargeback-sharedblock/privacy-policy/">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            Privacy Policy
+                        </a>
+                    </div>
+                </div>
 
-        <h2>Information We Collect</h2>
-        <p>We collect information in several ways to provide our product authenticity verification service:</p>
-
-        <h3>From Merchants</h3>
-        <p>When merchants use our service, we collect business contact information (name, email, phone), company details, product information and authentication codes, and account billing information.</p>
-
-        <h3>From Customers</h3>
-        <p>When customers verify products, we collect the product serial numbers or authentication codes they enter, IP address and basic device information for security purposes, and verification timestamps and results.</p>
-
-        <h3>Automatically Collected</h3>
-        <p>We automatically collect usage analytics and service performance data, log files containing access times and error reports, and cookie data for service functionality.</p>
-
-        <h2>How We Use Your Information</h2>
-        <p>We use the collected data for specific, legitimate purposes:</p>
-        <ul>
-            <li>Enabling product authenticity verification and maintaining lookup databases</li>
-            <li>Providing customer service and technical support to merchants</li>
-            <li>Detecting and preventing fraud, abuse, and security threats</li>
-            <li>Analyzing usage patterns to enhance service performance</li>
-            <li>Meeting legal obligations and enforcing our terms of service</li>
-        </ul>
-
-        <h2>Legal Basis for Processing</h2>
-        <p>We process your personal data based on:</p>
-        <ul>
-            <li><strong>Performance of Contract:</strong> To provide the services you or your merchant requested</li>
-            <li><strong>Legitimate Interest:</strong> To operate our business, prevent fraud, and improve our services</li>
-            <li><strong>Legal Obligation:</strong> To comply with applicable laws and regulations</li>
-            <li><strong>Consent:</strong> Where you have explicitly consented to specific processing activities</li>
-        </ul>
-
-        <h2>Information Sharing</h2>
-        <p>We do not sell personal information. We may share information only in limited circumstances:</p>
-        <ul>
-            <li>With merchants regarding verification results and analytics for their products</li>
-            <li>With service providers who assist in service delivery under strict confidentiality agreements</li>
-            <li>When required by law, legal process, or government request</li>
-            <li>In connection with business transfers (mergers, acquisitions) with notice to users</li>
-        </ul>
-
-        <h2>Data Security</h2>
-        <p>We implement comprehensive security measures including encryption of all data in transit and at rest, strict access controls and authentication, regular security assessments, employee privacy training, and established incident response procedures.</p>
-
-        <h2>Data Retention</h2>
-        <p>
-            We retain your Personal Data only as long as necessary to fulfill its intended purpose, including legal, tax, and regulatory obligations. In cases of complaints or potential legal disputes, data may be kept longer.
-        </p>
-        <p>
-            Retention periods are based on the type and sensitivity of data, the risk of misuse, and applicable laws. By law, we must retain basic customer records (e.g., contact and transaction data) for six years after service ends. However, product data—such as serial numbers—may be deleted immediately upon app uninstallation.    
-        </p>
-        <p>
-            You may request data deletion, or we may anonymize it for research or analytics, allowing indefinite use without identifying you.
-        </p>
-
-        <h2>Your Rights</h2>
-        <p>You have the following rights regarding your personal data:</p>
-        <ul>
-            <li><strong>Access:</strong> Request information about data we hold about you</li>
-            <li><strong>Correction:</strong> Request correction of inaccurate personal information</li>
-            <li><strong>Deletion:</strong> Request deletion of your personal information</li>
-            <li><strong>Portability:</strong> Request your data in a portable format</li>
-            <li><strong>Opt-out:</strong> Opt-out of certain data processing activities</li>
-            <li><strong>Restriction:</strong> Request limitation of data processing</li>
-        </ul>
-
-        <h2>International Transfers</h2>
-        <p>If we transfer personal information internationally, we ensure appropriate safeguards are in place, including standard contractual clauses and adequacy decisions by competent authorities.</p>
-
-        <h2>Children's Privacy</h2>
-        <p>Our Service does not address anyone under the age of 13. We do not knowingly collect personal information from children under 13. If we become aware that we have collected such information, we will take steps to delete it promptly.</p>
-
-        <h2>Cookies and Tracking</h2>
-        <p>We use cookies and similar technologies to operate our service, remember your preferences, and for security purposes. You can control cookie settings through your browser, though this may affect service functionality.</p>
-
-        <h2>Changes to This Policy</h2>
-        <p>We may update this privacy policy from time to time. We will notify you of material changes by posting the updated policy on our website and sending email notifications to registered users. Your continued use of the service after changes become effective constitutes acceptance of the updated policy.</p>
-
-        <div class="contact-section">
-            <h2>Contact Information</h2>
-            <p>If you have questions about this privacy policy or our data practices, please contact us:</p>
-            <p><strong>Email:</strong> liminghui229@outlook.com<br>
-            <p>We will respond to your inquiry within 30 days.</p>
+            </div>
         </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 Veritag. All rights reserved. &nbsp;|&nbsp; <a href="mailto:liminghui229@outlook.com">liminghui229@outlook.com</a></p>
     </div>
 </body>
 </html>

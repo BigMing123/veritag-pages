@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal - Veritag Chargeback Sharedblock</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --sidebar-width: 240px;
+            --accent: #2d7c8c;
+            --accent-bg: #e6f4f6;
+            --border: #e5e7eb;
+            --text: #374151;
+            --text-muted: #6b7280;
+            --heading: #1e2f4e;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text);
+            background: #fff;
+            line-height: 1.7;
+        }
+
+        /* ── Top bar ── */
+        .topbar {
+            border-bottom: 1px solid var(--border);
+            padding: 0 32px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--heading);
+            text-decoration: none;
+        }
+
+        .topbar-logo span { color: #2d7c8c; }
+
+        .topbar-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .topbar-back:hover { color: #2d7c8c; }
+
+        /* ── Page title band ── */
+        .page-header {
+            padding: 36px 32px 28px;
+            border-bottom: 1px solid var(--border);
+            border-top: 3px solid #2d7c8c;
+        }
+
+        .page-header h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--heading);
+            margin-bottom: 4px;
+        }
+
+        .page-header p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ── Two-column layout ── */
+        .layout {
+            display: flex;
+            min-height: calc(100vh - 56px - 89px);
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            width: var(--sidebar-width);
+            flex-shrink: 0;
+            border-right: 1px solid var(--border);
+            padding: 28px 0;
+            position: sticky;
+            top: 56px;
+            height: calc(100vh - 56px);
+            overflow-y: auto;
+        }
+
+        .sidebar-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            padding: 0 20px 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            user-select: none;
+            transition: color 0.15s, background 0.15s, border-color 0.15s;
+        }
+
+        .nav-item:hover {
+            color: var(--heading);
+            background: #f9fafb;
+        }
+
+        .nav-item.active {
+            color: var(--accent);
+            background: var(--accent-bg);
+            border-left-color: var(--accent);
+        }
+
+        .nav-item svg {
+            flex-shrink: 0;
+            opacity: 0.7;
+        }
+
+        .nav-item.active svg { opacity: 1; }
+
+        /* ── Content area ── */
+        .content {
+            flex: 1;
+            min-width: 0;
+            padding: 40px 48px 80px;
+            max-width: 780px;
+        }
+
+        /* ── Tab panels ── */
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        /* ── Typography ── */
+        .doc-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--heading);
+            margin-bottom: 6px;
+        }
+
+        .doc-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .content p {
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+
+        .content h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--heading);
+            margin: 32px 0 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .content h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--heading);
+            margin: 22px 0 10px;
+        }
+
+        .content ul, .content ol {
+            padding-left: 22px;
+            margin: 10px 0 14px;
+        }
+
+        .content li {
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        strong { color: var(--heading); }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 36px 0;
+        }
+
+        /* ── Table ── */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 20px;
+            font-size: 0.875rem;
+        }
+
+        .data-table th {
+            background: #1e2f4e;
+            color: #ffffff;
+            font-weight: 600;
+            text-align: left;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            color: var(--text);
+            vertical-align: top;
+        }
+
+        .data-table tr:nth-child(even) td {
+            background: #f9fafb;
+        }
+
+        /* ── Notice box ── */
+        .notice {
+            background: #e6f4f6;
+            border: 1px solid #b3d9e0;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 20px 0;
+            font-size: 0.9rem;
+            color: #1e4e58;
+        }
+
+        /* ── Merchant snippet box ── */
+        .merchant-snippet {
+            border: 2px dashed #2d7c8c;
+            border-radius: 8px;
+            margin: 16px 0 24px;
+            overflow: hidden;
+        }
+
+        .snippet-label {
+            background: #2d7c8c;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .snippet-body {
+            padding: 20px 20px 8px;
+            background: #f4fbfc;
+        }
+
+        .snippet-body p {
+            font-size: 0.9rem;
+            color: #1e2f4e;
+        }
+
+        /* ── Annex block ── */
+        .annex-block {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px 28px;
+            margin: 24px 0;
+        }
+
+        .annex-block h3 {
+            margin-top: 0;
+        }
+
+        /* ── Mobile: sidebar becomes top tabs ── */
+        @media (max-width: 768px) {
+            .page-header { padding: 24px 20px 20px; }
+            .page-header h1 { font-size: 1.25rem; }
+
+            .layout { flex-direction: column; }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: static;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                display: flex;
+                padding: 0;
+                overflow-x: auto;
+            }
+
+            .sidebar-label { display: none; }
+
+            .nav-item {
+                white-space: nowrap;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                padding: 14px 20px;
+                flex-direction: row;
+            }
+
+            .nav-item.active {
+                border-bottom-color: var(--accent);
+                border-left-color: transparent;
+            }
+
+            .content {
+                padding: 28px 20px 60px;
+            }
+
+            .topbar { padding: 0 20px; }
+
+            .data-table { font-size: 0.8rem; }
+            .data-table th, .data-table td { padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top bar -->
+<header class="topbar">
+    <a class="topbar-logo" href="/">Veri<span>tag</span></a>
+    <a class="topbar-back" href="/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to home
+    </a>
+</header>
+
+<!-- Page title -->
+<div class="page-header">
+    <h1>Chargeback Sharedblock — Legal</h1>
+    <p>Privacy Policy &amp; Data Processing Agreement for the Veritag Chargeback Sharedblock Shopify App</p>
+</div>
+
+<!-- Two-column layout -->
+<div class="layout">
+
+    <!-- Sidebar nav -->
+    <nav class="sidebar">
+        <div class="sidebar-label">Documents</div>
+
+        <div class="nav-item active" onclick="switchTab('privacy')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Privacy Policy
+        </div>
+
+        <div class="nav-item" onclick="switchTab('dpa')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            Data Processing Policy
+        </div>
+    </nav>
+
+    <!-- Content area -->
+    <main class="content">
+
+        <!-- ── Tab 1: Privacy Policy ── -->
+        <div class="tab-panel active" id="tab-privacy">
+            <div class="doc-title">Privacy Policy</div>
+            <div class="doc-date">Last Updated: May 30, 2026</div>
+
+            <p>This Privacy Policy describes how <strong>Veritag Chargeback Sharedblock</strong> ("we", "us", or "our") collects, uses, and processes data when merchants install and use our Shopify application (the "App").</p>
+
+            <h2>1. Who We Are and Who This Policy Covers</h2>
+            <p>Veritag Chargeback Sharedblock is a Shopify app developed by Veritag. Our customers are Shopify <strong>merchants</strong> (businesses). This policy governs the data relationship between Veritag and those merchants. It does not directly govern how merchants interact with their own end-customers — that is the merchant's responsibility (see Section 5 below).</p>
+
+            <h2>2. Data We Collect from Merchants</h2>
+            <p>When a merchant installs the App, we access and process the following data from their Shopify store solely to operate the fraud prevention service:</p>
+            <ul>
+                <li><strong>Order data:</strong> Order identifiers, transaction amounts, fulfillment status, and chargeback records.</li>
+                <li><strong>Customer identifiers:</strong> Email addresses, phone numbers, shipping/billing addresses, and IP addresses associated with orders — these are immediately converted into irreversible SHA-256 cryptographic hashes before being stored or shared.</li>
+                <li><strong>Store information:</strong> Shop domain, plan details, and app configuration settings.</li>
+            </ul>
+            <p>We do not store raw email addresses, phone numbers, or any directly identifiable customer contact details. All such data is hashed at the point of ingestion.</p>
+
+            <h2>3. How We Use This Data</h2>
+            <ul>
+                <li>Cross-referencing hashed identifiers against the Veritag Fraud Prevention Network to detect fraudulent transaction patterns across participating merchants.</li>
+                <li>Providing chargeback risk scores and alerts to the merchant within the App dashboard.</li>
+                <li>Maintaining and improving the accuracy of the shared fraud prevention network.</li>
+                <li>Communicating with merchants about the App, billing, and service updates.</li>
+            </ul>
+
+            <h2>4. Data Sharing</h2>
+            <p>We share hashed (non-reversible) customer identifiers with other participating merchants in the Veritag Network strictly for fraud prevention purposes. No raw personal data is ever exposed to other merchants. We do not sell any data. We engage the following infrastructure sub-processors: <strong>DigitalOcean</strong> (hosting) and <strong>Neon, Inc.</strong> (database).</p>
+
+            <h2>5. Merchant Obligation — Disclosing to Your Customers</h2>
+            <p>Under our Data Processing Agreement (§2.3), merchants are required to inform their own customers that transaction data is processed by Veritag's fraud prevention service. Add the following paragraph to your store's Privacy Policy page:</p>
+
+            <div class="merchant-snippet">
+                <div class="snippet-label">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy and paste this into your store's Privacy Policy
+                </div>
+                <div class="snippet-body">
+                    <p><strong>Fraud Prevention and Security Network</strong></p>
+                    <p>To detect and prevent fraudulent transactions and maintain the security of our store, we utilize third-party risk analysis services provided by Veritag. For this purpose, certain identifiers (such as your email address and phone number) are converted into irreversible, cryptographically hashed strings (SHA-256) and shared with the Veritag Fraud Prevention Network. This allows the system to cross-reference risk signals across participating merchant stores to identify fraudulent patterns without revealing your raw identity. Our legal basis for this processing is our legitimate interest in mitigating financial fraud and protecting our business and customers.</p>
+                </div>
+            </div>
+
+            <h2>6. Data Retention</h2>
+            <p>Merchant account and configuration data is retained for the duration of the subscription and up to six years thereafter for legal and accounting purposes. Hashed fraud-network identifiers may be retained beyond uninstallation in an irreversibly anonymized form to preserve network integrity. Merchants may request deletion of their store profile and contributed data by contacting us.</p>
+
+            <h2>7. Your Rights as a Merchant</h2>
+            <p>Merchants may request access to, correction of, or deletion of their store's data at any time by contacting us. We will respond within 30 days.</p>
+
+            <h2>8. Contact</h2>
+            <p>For questions about this policy or our data practices:<br>
+            <strong>Email:</strong> <a href="mailto:liminghui229@outlook.com">liminghui229@outlook.com</a></p>
+        </div>
+
+        <!-- ── Tab 2: Data Processing Policy ── -->
+        <div class="tab-panel" id="tab-dpa">
+            <div class="doc-title">Data Processing and Co-Control Agreement (DPCCA)</div>
+            <div class="doc-date">Effective Date: May 27, 2026</div>
+
+            <p>This Data Processing and Co-Control Agreement ("Agreement") is a legally binding contract entered into by and between the merchant installing the Veritag application ("Merchant") and Veritag ("Company", "Processor", "Veritag", or "we").</p>
+
+            <div class="notice">
+                <strong>Notice:</strong> By installing, activating, or using the Veritag Shopify application (the "Service"), the Merchant fully accepts and agrees to all the terms and conditions outlined in this Agreement.
+            </div>
+
+            <h2>1. Purpose and Scope</h2>
+            <p><strong>1.1</strong> This Agreement governs the processing and cross-merchant sharing of network personal data through the Veritag application on the Shopify platform.</p>
+            <p><strong>1.2</strong> This Agreement regulates the shared data protection relationship between the parties in compliance with the EU/UK General Data Protection Regulation (GDPR), the California Consumer Privacy Act (CCPA) as amended by the CPRA, and other applicable US state and global privacy laws.</p>
+
+            <h2>2. Roles, Joint Control, and Network Mechanism</h2>
+            <p><strong>2.1 Dual-Jurisdiction Regulatory Status:</strong></p>
+            <ul>
+                <li><strong>Under GDPR/UK GDPR:</strong> The parties acknowledge and agree that for the specific purpose of operating the Veritag Fraud Prevention Network (the "Network"), the Merchant and Veritag act as Joint Controllers under Article 26 of the GDPR. They jointly determine the purposes and means of the cross-merchant risk analysis.</li>
+                <li><strong>Under US Privacy Laws (CCPA/CPRA, etc.):</strong> The parties acknowledge that they act as separate, independent businesses with respect to the cryptographic Network data pooling.</li>
+            </ul>
+
+            <p><strong>2.2 The Network Sharing Mechanism:</strong></p>
+            <p>The Merchant acknowledges and agrees that to detect and prevent e-commerce fraud, certain Personal Data points (defined in Annex 1) collected from the Merchant's store will be converted into one-way cryptographic hashes (e.g., SHA-256) and pooled into the Network. Veritag will cross-reference and compare these identifiers against transaction behaviors, device fingerprints, and risk signals collected from other merchants within the Veritag application ecosystem.</p>
+
+            <p><strong>2.3 Allocation of GDPR Responsibilities:</strong></p>
+            <ul>
+                <li><strong>Merchant's Responsibility:</strong> The Merchant shall be solely responsible for providing GDPR-compliant privacy notices to its end-consumers, explicitly informing them that their pseudonymous/hashed data will be shared with the Veritag Network for cross-merchant fraud prevention. The Merchant must secure a valid legal basis (such as Legitimate Interest under Article 6(1)(f) of the GDPR) before transmitting data.</li>
+                <li><strong>Veritag's Responsibility:</strong> Veritag shall be responsible for maintaining the security of the Network infrastructure, managing data subject rights related to the Network repository, and ensuring that no raw, unhashed contact details are exposed to third-party merchants.</li>
+            </ul>
+
+            <p><strong>2.4 US Privacy Law Compliance (CCPA/CPRA &amp; State Laws):</strong></p>
+            <p>To the extent that US state privacy laws apply, the parties agree that the cross-merchant data pooling within the Network is conducted strictly for the restricted Business Purpose of protecting against malicious, deceptive, fraudulent, or illegal activity. Veritag certifies that it shall not sell the Merchant's data, nor share or process the Merchant's data for cross-context behavioral advertising. Veritag shall not retain, use, or disclose Network data for any commercial marketing purpose outside the verification and fraud prevention scope of the Network.</p>
+
+            <h2>3. Term and Termination</h2>
+            <p><strong>3.1 Term:</strong> This Agreement shall commence on the date the Merchant installs the Veritag application and shall remain in full force and effect until the Merchant uninstalls the application.</p>
+            <p><strong>3.2 Post-Termination Network Retention:</strong> Upon uninstallation, Veritag shall remove the Merchant's store profile. However, to maintain the integrity of the Network's security baseline, cryptographic hashes of fraud-related nodes (e.g., confirmed fraudulent email hashes) will be retained in the Network in an irreversibly anonymized form, provided they no longer contain any direct identifiers or metadata linking them back to the Merchant.</p>
+
+            <h2>4. Technical and Organizational Measures &amp; Hashing Standards</h2>
+            <p><strong>4.1 Data Minimization &amp; Mandatory Hashing:</strong></p>
+            <p>Veritag shall implement a strict data minimization pipeline. High-risk identifier fields, including Customer Email Addresses and Phone Numbers, must be cryptographically hashed (SHA-256) on the client-side or immediately upon ingestion before being processed by the Network cross-matching engine.</p>
+            <p><strong>4.2 Security Safeguards:</strong> Both parties shall maintain appropriate technical and organizational security measures (as outlined in Annex 2). All cross-merchant database queries within the cloud database infrastructure must be strictly enforced via TLS/SSL encryption and isolated via programmatic access controls.</p>
+
+            <h2>5. Sub-processors</h2>
+            <p><strong>5.1 Authorized Infrastructure:</strong> The Merchant grants authorization to Veritag to engage the infrastructure providers listed in Section C of Annex 1 to host the core ledger of the Network.</p>
+
+            <h2>6. Data Subject Rights and US Opt-Out Linkage</h2>
+            <p><strong>6.1 Exercise of GDPR/UK Rights:</strong> Data subjects may exercise their rights (access, erasure, objection) against either controller. The parties shall assist each other in fulfilling such requests. If a consumer requests data erasure from the Merchant's store, Veritag shall automate the removal of that consumer's active profile via Shopify Privacy Webhooks, while ensuring that risk-essential hashes within the fraud ledger are decoupled from any identifiable merchant record.</p>
+            <p><strong>6.2 US Opt-Out (Do Not Sell/Share) Integration:</strong> To the extent required by US Privacy Laws, the Merchant shall implement mechanisms on its storefront to capture user requests to opt-out of the "sale/sharing" of personal information (including Global Privacy Control signals). The Merchant must ensure that its implementation of the Veritag Service honors these choices by suppressing data transmission to the Network for any consumer who has exercised a valid opt-out right under applicable US state laws.</p>
+
+            <h2>7. Data Breaches</h2>
+            <p><strong>7.1 Notification:</strong> Veritag shall notify the Merchant without undue delay — and no later than 72 hours, consistent with GDPR and US state breach notification timelines — after becoming aware of any security incident affecting the Network database that impacts the Merchant's customer data nodes.</p>
+
+            <h2>8. International Data Transfers</h2>
+            <p><strong>8.1 Cross-Border Transfers:</strong> To the extent that Network data is transferred from the EEA/UK to a country not recognized as providing an adequate level of data protection, the EU Standard Contractual Clauses (SCCs) (Module 1: Controller-to-Controller) are hereby incorporated by reference and shall apply automatically.</p>
+
+            <h2>9. Limitation of Liability</h2>
+            <p><strong>9.1</strong> The aggregate liability of either party for any breach of this Agreement shall be limited to the total amount of fees paid by the Merchant to Veritag during the twelve (12) months preceding the event. This limit does not apply to:</p>
+            <ul>
+                <li>Administrative fines imposed by EU/UK supervisory authorities due to a party's direct failure to comply with its joint control obligations under Article 26 of the GDPR.</li>
+                <li>Statutory damages or civil penalties levied under US state privacy laws directly arising from a party's systemic failure to respect user opt-out configurations.</li>
+            </ul>
+
+            <h2>10. Governing Law and Jurisdiction</h2>
+            <p><strong>10.1</strong> This Agreement shall be governed by and construed in accordance with the laws of <strong>[Insert Country/State]</strong>.</p>
+            <p><strong>10.2</strong> The parties submit to the exclusive jurisdiction of the courts located in <strong>[Insert City/Country]</strong>.</p>
+
+            <hr class="section-divider">
+
+            <h2>Annex 1: Details of Data Processing and the Fraud Network</h2>
+
+            <div class="annex-block">
+                <h3>A. Description of Processing</h3>
+                <ul>
+                    <li><strong>Categories of Data Subjects:</strong> End-consumers, customers, and visitors of the Merchant's Shopify store.</li>
+                    <li><strong>Purpose of Processing:</strong> Operating a collaborative, cross-merchant Fraud Prevention Network. This involves transforming customer touchpoints into cryptographic hashes to run real-time risk assessment, velocity checks, and blocklist verification across all participating stores in the Veritag app ecosystem.</li>
+                    <li><strong>Nature of the Network:</strong> A shared mathematical database where risk attributes are linked to structural hashes (e.g., identifying if an email hash has committed chargebacks on multiple member stores within 24 hours) without revealing the raw identity of the consumer or the commercial data of other merchants.</li>
+                </ul>
+            </div>
+
+            <div class="annex-block">
+                <h3>B. Categories of Personal Data &amp; Transformation Matrix</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Data Category</th>
+                            <th>Transmission Mode</th>
+                            <th>Network Processing Method</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Identity &amp; Contact Info</strong><br>Customer Email, Phone Number</td>
+                            <td>Synced via Shopify API</td>
+                            <td><strong>Mandatory SHA-256 Hashing:</strong> Instantly transformed into irreversible strings for cross-merchant blocklist matching.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Geographic Info</strong><br>Shipping/Billing Address, Country</td>
+                            <td>Synced via Shopify API</td>
+                            <td>Used for location velocity checks (e.g., billing country vs. IP country mismatch).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Network &amp; Device Identifiers</strong><br>IP Address, User Agent</td>
+                            <td>Captured via application script</td>
+                            <td>Hashed and combined into a collaborative "Device Fingerprint" ledger.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="annex-block">
+                <h3>C. List of Approved Sub-processors</h3>
+                <ul>
+                    <li><strong>DigitalOcean, LLC</strong> — Cloud infrastructure hosting</li>
+                    <li><strong>Neon, Inc.</strong> — Serverless PostgreSQL database infrastructure</li>
+                </ul>
+            </div>
+
+            <hr class="section-divider">
+
+            <h2>Annex 2: Technical and Organizational Measures (TOMs)</h2>
+
+            <div class="annex-block">
+                <ul>
+                    <li><strong>Access Control:</strong> Role-based access controls with least-privilege principles enforced across all system components.</li>
+                    <li><strong>Data Encryption:</strong> AES-256 encryption at rest; TLS 1.2+ for all data in transit.</li>
+                    <li><strong>Network Security:</strong> Firewall rules, DDoS mitigation, and isolated VPC environments for database infrastructure.</li>
+                    <li><strong>Audit Logging:</strong> Comprehensive audit trails for all data access and administrative actions, retained for a minimum of 12 months.</li>
+                    <li><strong>Cross-Merchant Isolation Layer:</strong> The Network engine uses blinded token matching. No participating merchant can view, query, or reverse-engineer the raw transaction data or customer identities belonging to another merchant within the Network.</li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    function switchTab(tab) {
+        document.querySelectorAll('.nav-item').forEach(function(el) {
+            el.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-panel').forEach(function(el) {
+            el.classList.remove('active');
+        });
+
+        if (tab === 'privacy') {
+            document.querySelectorAll('.nav-item')[0].classList.add('active');
+            document.getElementById('tab-privacy').classList.add('active');
+        } else {
+            document.querySelectorAll('.nav-item')[1].classList.add('active');
+            document.getElementById('tab-dpa').classList.add('active');
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
